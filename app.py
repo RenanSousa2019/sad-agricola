@@ -104,8 +104,6 @@ TRADUCAO_CULTURAS = {
     "grapes": "Uva", "watermelon": "Melancia", "muskmelon": "Melão",
     "apple": "Maçã", "orange": "Laranja", "papaya": "Mamão",
     "coconut": "Coco", "cotton": "Algodão", "jute": "Juta", "coffee": "Café",
-    "sorghum": "Sorgo (Jowar)", "sugarcane": "Cana-de-açúcar", "wheat": "Trigo",
-    "groundnut": "Amendoim", "soybean": "Soja", "ginger": "Gengibre", "turmeric": "Cúrcuma",
 }
 
 # chave: (rótulo, mínimo, máximo, passo, formato, padrão, unidade curta)
@@ -144,7 +142,7 @@ def carregar_modelos():
 def carregar_perfis_ideais():
     """Média de cada variável por cultura (Crop Recommendation, Kaggle).
     Opcional: se o CSV não existir, o app funciona sem a comparação."""
-    for caminho in ("data/dados_combinados.csv", "data/Crop_recommendation.csv", "data/crop_recommendation.csv", "Crop_recommendation.csv"):
+    for caminho in ("data/Crop_recommendation.csv", "data/crop_recommendation.csv", "Crop_recommendation.csv"):
         if os.path.exists(caminho):
             df = pd.read_csv(caminho)
             return df.groupby("label")[FEATURES].mean(), df[FEATURES].min(), df[FEATURES].max()
