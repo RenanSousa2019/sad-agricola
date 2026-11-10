@@ -1,0 +1,40 @@
+Base 1: data/Crop_recommendation.csv  (2200, 8)  colunas: ['N', 'P', 'K', 'temperature', 'humidity', 'ph', 'rainfall', 'label']
+Base 2: data/Crop and fertilizer dataset.csv  (4513, 11)  colunas: ['District_Name', 'Soil_color', 'Nitrogen', 'Phosphorus', 'Potassium', 'pH', 'Rainfall', 'Temperature', 'Crop', 'Fertilizer', 'Link']
+
+Culturas só da base 2 (novas no modelo): ['ginger', 'groundnut', 'sorghum', 'soybean', 'sugarcane', 'turmeric', 'wheat']
+Se algum nome for sinônimo de cultura da base 1, ajuste MAPA_CULTURAS.
+
+Mediana por variável (base1 | base2):
+  N                 37.00 |     105.00
+  P                 51.00 |      55.00
+  K                 32.00 |      55.00
+  temperature       25.60 |      25.00
+  humidity          80.47 |        nan
+  ph                 6.43 |       6.50
+  rainfall          94.87 |     800.00  <-- ESCALAS MUITO DIFERENTES: verifique as unidades!
+
+Umidade imputada em 4513 linhas da base 2 (mediana da cultura na base 1; senão, mediana global 80.5%).
+
+Linhas: 6713 -> 6643 após limpeza. Culturas removidas por poucas amostras: []
+Total: 29 culturas.
+
+=== Modelo combinado (base 1 + base 2) ===
+Acurácia: 0.9932 | F1 macro: 0.9932
+  só linhas de base1: acurácia 0.9891 (457 amostras)
+  só linhas de base2: acurácia 0.9954 (872 amostras)
+
+Referência (treino só base 1) nas mesmas linhas da base 1: acurácia 0.9912
+Se o modelo combinado ficou muito abaixo da referência na base 1, as bases estão pouco compatíveis.
+
+Validação cruzada 5-fold (combinado): 0.9952 ± 0.0025
+
+Salvos: models/scaler.joblib e models/modelo_random_forest.pkl
+
+Importância das variáveis:
+humidity       0.2430
+rainfall       0.2329
+K              0.1676
+P              0.1211
+N              0.1176
+temperature    0.0628
+ph             0.0550
