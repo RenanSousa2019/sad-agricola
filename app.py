@@ -119,13 +119,6 @@ PARAMS = {
 FEATURES = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
 CHAVES = list(PARAMS.keys())
 
-CENARIOS = {
-    "Personalizado (ajuste manual)": None,
-    "Referência: Milho": {"N": 80, "P": 48, "K": 20, "temp": 22.5, "hum": 65.0, "ph": 6.2, "rain": 85.0},
-    "Referência: Leguminosas": {"N": 20, "P": 60, "K": 20, "temp": 24.0, "hum": 58.0, "ph": 5.7, "rain": 105.0},
-    "Referência: Arroz (solo úmido)": {"N": 90, "P": 42, "K": 43, "temp": 20.8, "hum": 82.0, "ph": 6.5, "rain": 202.9},
-    "Referência: Maçã (clima frio)": {"N": 20, "P": 134, "K": 199, "temp": 22.3, "hum": 92.3, "ph": 5.9, "rain": 110.0},
-}
 
 
 # ─────────────────────────────────────────────────────────────
@@ -173,16 +166,6 @@ def _do_numero(k):
     st.session_state[f"sl_{k}"] = st.session_state[f"num_{k}"]
 
 
-def _aplicar_cenario():
-    dados = CENARIOS[st.session_state["cenario"]]
-    if dados:
-        for k, v in dados.items():
-            tipo = type(PARAMS[k][5])
-            st.session_state[f"sl_{k}"] = tipo(v)
-            st.session_state[f"num_{k}"] = tipo(v)
-        st.toast(f"Cenário carregado: {st.session_state['cenario']}", icon="📂")
-
-
 def campo(k):
     rotulo, mn, mx, stp, fmt, _p, _u = PARAMS[k]
     c1, c2 = st.columns([3, 1.1])
@@ -218,8 +201,6 @@ with col_form:
         st.markdown('<p class="sec-title">🎛️ Parâmetros da área</p>'
                     '<p class="sec-sub">Mova os sliders: o ranking atualiza na hora.</p>',
                     unsafe_allow_html=True)
-        st.selectbox("📂 Carregar cenário de referência", list(CENARIOS.keys()),
-                     key="cenario", on_change=_aplicar_cenario)
 
     with st.container(border=True):
         st.markdown('<p class="sec-title">🧪 Macronutrientes do solo</p>', unsafe_allow_html=True)

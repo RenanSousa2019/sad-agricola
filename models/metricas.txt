@@ -1,40 +1,79 @@
-Base 1: data/Crop_recommendation.csv  (2200, 8)  colunas: ['N', 'P', 'K', 'temperature', 'humidity', 'ph', 'rainfall', 'label']
-Base 2: data/Crop and fertilizer dataset.csv  (4513, 11)  colunas: ['District_Name', 'Soil_color', 'Nitrogen', 'Phosphorus', 'Potassium', 'pH', 'Rainfall', 'Temperature', 'Crop', 'Fertilizer', 'Link']
+Base: data/Crop_recommendation.csv | linhas: 2200 -> 2200 após limpeza | culturas: 22
 
-Culturas só da base 2 (novas no modelo): ['ginger', 'groundnut', 'sorghum', 'soybean', 'sugarcane', 'turmeric', 'wheat']
-Se algum nome for sinônimo de cultura da base 1, ajuste MAPA_CULTURAS.
+Amostras por cultura:
+label
+rice           100
+maize          100
+chickpea       100
+kidneybeans    100
+pigeonpeas     100
+mothbeans      100
+mungbean       100
+blackgram      100
+lentil         100
+pomegranate    100
+banana         100
+mango          100
+grapes         100
+watermelon     100
+muskmelon      100
+apple          100
+orange         100
+papaya         100
+coconut        100
+cotton         100
+jute           100
+coffee         100
 
-Mediana por variável (base1 | base2):
-  N                 37.00 |     105.00
-  P                 51.00 |      55.00
-  K                 32.00 |      55.00
-  temperature       25.60 |      25.00
-  humidity          80.47 |        nan
-  ph                 6.43 |       6.50
-  rainfall          94.87 |     800.00  <-- ESCALAS MUITO DIFERENTES: verifique as unidades!
+Faixa de valores (min | max):
+  N                0.00 |   140.00
+  P                5.00 |   145.00
+  K                5.00 |   205.00
+  temperature      8.83 |    43.68
+  humidity        14.26 |    99.98
+  ph               3.50 |     9.94
+  rainfall        20.21 |   298.56
 
-Umidade imputada em 4513 linhas da base 2 (mediana da cultura na base 1; senão, mediana global 80.5%).
+Acurácia (teste 20%): 0.9932 | F1 macro: 0.9932
 
-Linhas: 6713 -> 6643 após limpeza. Culturas removidas por poucas amostras: []
-Total: 29 culturas.
+              precision    recall  f1-score   support
 
-=== Modelo combinado (base 1 + base 2) ===
-Acurácia: 0.9932 | F1 macro: 0.9932
-  só linhas de base1: acurácia 0.9891 (457 amostras)
-  só linhas de base2: acurácia 0.9954 (872 amostras)
+       apple      1.000     1.000     1.000        20
+      banana      1.000     1.000     1.000        20
+   blackgram      1.000     0.950     0.974        20
+    chickpea      1.000     1.000     1.000        20
+     coconut      1.000     1.000     1.000        20
+      coffee      1.000     1.000     1.000        20
+      cotton      1.000     1.000     1.000        20
+      grapes      1.000     1.000     1.000        20
+        jute      0.952     1.000     0.976        20
+ kidneybeans      1.000     1.000     1.000        20
+      lentil      1.000     0.950     0.974        20
+       maize      0.952     1.000     0.976        20
+       mango      1.000     1.000     1.000        20
+   mothbeans      0.952     1.000     0.976        20
+    mungbean      1.000     1.000     1.000        20
+   muskmelon      1.000     1.000     1.000        20
+      orange      1.000     1.000     1.000        20
+      papaya      1.000     1.000     1.000        20
+  pigeonpeas      1.000     1.000     1.000        20
+ pomegranate      1.000     1.000     1.000        20
+        rice      1.000     0.950     0.974        20
+  watermelon      1.000     1.000     1.000        20
 
-Referência (treino só base 1) nas mesmas linhas da base 1: acurácia 0.9912
-Se o modelo combinado ficou muito abaixo da referência na base 1, as bases estão pouco compatíveis.
+    accuracy                          0.993       440
+   macro avg      0.994     0.993     0.993       440
+weighted avg      0.994     0.993     0.993       440
 
-Validação cruzada 5-fold (combinado): 0.9952 ± 0.0025
+Validação cruzada 5-fold: 0.9950 ± 0.0022
 
 Salvos: models/scaler.joblib e models/modelo_random_forest.pkl
 
 Importância das variáveis:
-humidity       0.2430
-rainfall       0.2329
-K              0.1676
-P              0.1211
-N              0.1176
-temperature    0.0628
-ph             0.0550
+rainfall       0.2267
+humidity       0.2168
+K              0.1760
+P              0.1468
+N              0.1062
+temperature    0.0734
+ph             0.0541
