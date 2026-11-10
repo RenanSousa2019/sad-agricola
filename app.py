@@ -166,6 +166,13 @@ def _do_numero(k):
     st.session_state[f"sl_{k}"] = st.session_state[f"num_{k}"]
 
 
+def _restaurar_padrao():
+    # Callback: roda antes de os widgets serem criados, por isso pode alterar as chaves
+    for k, v in PARAMS.items():
+        st.session_state[f"sl_{k}"] = v[5]
+        st.session_state[f"num_{k}"] = v[5]
+
+
 def campo(k):
     rotulo, mn, mx, stp, fmt, _p, _u = PARAMS[k]
     c1, c2 = st.columns([3, 1.1])
@@ -215,11 +222,7 @@ with col_form:
         ph = campo("ph")
         rainfall = campo("rain")
 
-    if st.button("↺ Restaurar valores padrão", use_container_width=True):
-        for k, v in PARAMS.items():
-            st.session_state[f"sl_{k}"] = v[5]
-            st.session_state[f"num_{k}"] = v[5]
-        st.rerun()
+    st.button("↺ Restaurar valores padrão", width="stretch", on_click=_restaurar_padrao)
 
 # ─────────────────────────────────────────────────────────────
 # Inferência
@@ -291,7 +294,7 @@ with col_res:
             font=dict(color="#e6efe9", size=14),
             xaxis=dict(range=[0, max(top5["Probabilidade"].max() * 1.2, 10)], gridcolor=BORDA),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     # Gráfico 2 — radar: seu solo x perfil médio da cultura líder
     with aba_comp:
@@ -327,7 +330,7 @@ with col_res:
             paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#e6efe9", size=13),
             legend=dict(orientation="h", y=-0.1),
         )
-        st.plotly_chart(fig_r, use_container_width=True)
+        st.plotly_chart(fig_r, width="stretch")
         st.caption(legenda)
 
     # Gráfico 3 — medidor de confiança
@@ -350,7 +353,7 @@ with col_res:
         ))
         fig_g.update_layout(height=320, margin=dict(l=30, r=30, t=60, b=10),
                             paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#e6efe9"))
-        st.plotly_chart(fig_g, use_container_width=True)
+        st.plotly_chart(fig_g, width="stretch")
 
 # ─────────────────────────────────────────────────────────────
 # Tabela completa
@@ -361,7 +364,7 @@ with st.expander("🔍 Tabela completa de probabilidades"):
         df[["Cultura", "Probabilidade"]].rename(columns={"Probabilidade": "Probabilidade (%)"}),
         column_config={"Probabilidade (%)": st.column_config.ProgressColumn(
             "Probabilidade (%)", format="%.2f%%", min_value=0, max_value=100)},
-        use_container_width=True, hide_index=False,
+        width="stretch", hide_index=False,
     )
 
 # ─────────────────────────────────────────────────────────────
